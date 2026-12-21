@@ -1,8 +1,10 @@
 import React, { useState } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
-import { Video, Clock, Users, Lightbulb, GraduationCap } from 'lucide-react';
+import { GraduationCap } from 'lucide-react';
 import DemoClassModal from './DemoClassModal';
+import { MotionReveal, MagneticButton, ParallaxLayer } from '@/components/ui/MotionPrimitives';
+import HeroFeatureCard, { type FeatureIconType } from './HeroFeatureCard';
 
 const Hero = () => {
   const [isModalOpen, setIsModalOpen] = useState(false);
@@ -108,59 +110,62 @@ const Hero = () => {
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
 
           {/* Left Content */}
-          <div className="space-y-8 relative z-10 text-center">
-            <h1 className="font-heading text-4xl md:text-6xl font-extrabold text-[#0B3C5D] leading-[1.1] tracking-tight">
-              हर सपना है ... <br />
-              <span className="text-transparent md:text-8xl bg-clip-text bg-gradient-to-r from-[#1E5AA8] to-[#00A8A8] relative inline-block min-h-[1.1em] leading-tight">
-                {displayText || "\u00A0"}
-                <span className="absolute -right-2 top-1/2 -translate-y-1/2 h-[0.8em] w-[4px] bg-[#00A8A8] animate-pulse"></span>
-              </span>
-            </h1>
+          <div className="space-y-8 relative z-10 text-center lg:text-left">
+            <MotionReveal direction="up" distance={20} duration={650}>
+              <h1 className="font-heading text-4xl md:text-6xl font-extrabold text-[#0B3C5D] leading-[1.1] tracking-tight">
+                हर सपना है ... <br />
+                <span className="text-transparent md:text-8xl bg-clip-text bg-gradient-to-r from-[#1E5AA8] to-[#00A8A8] relative inline-block min-h-[1.1em] leading-tight">
+                  {displayText || "\u00A0"}
+                  <span className="absolute -right-2 top-1/2 -translate-y-1/2 h-[0.8em] w-[4px] bg-[#00A8A8] animate-pulse"></span>
+                </span>
+              </h1>
+            </MotionReveal>
 
-            <p className="font-body text-lg md:text-2xl text-[#1F2937] font-bold leading-relaxed">
-              सही <span className="text-[#1E5AA8] font-bold">Education</span> से आज का <span className="text-[#00A8A8] font-bold">Focus</span>
-              <br />
-              कल का <span className="text-[#00A8A8] font-bold">Champion</span> बनाता है।
-            </p>
+            <MotionReveal direction="up" distance={18} delay={120} duration={650}>
+              <p className="font-body text-lg md:text-2xl text-[#1F2937] font-bold leading-relaxed">
+                सही <span className="text-[#1E5AA8] font-bold">Education</span> से आज का <span className="text-[#00A8A8] font-bold">Focus</span>
+                <br />
+                कल का <span className="text-[#00A8A8] font-bold">Champion</span> बनाता है।
+              </p>
+            </MotionReveal>
 
             {/* Feature Cards Row */}
             <div className="pt-2 grid grid-cols-2 md:grid-cols-4 gap-4">
-              {[
-                { icon: <Video className="w-6 h-6 text-[#0B3C5D]" />, title: "Live Classes Expert Faculty" },
-                { icon: <Clock className="w-6 h-6 text-[#0B3C5D]" />, title: "Flexible Learning Anytime" },
-                { icon: <Users className="w-6 h-6 text-[#0B3C5D]" />, title: "Personalized Mentorship" },
-                { icon: <Lightbulb className="w-6 h-6 text-[#0B3C5D]" />, title: "Future Ready Skills & Values" },
-              ].map((card, i) => (
-                <div key={i} className="bg-white p-4 rounded-xl shadow-sm border border-gray-100 flex flex-col items-center text-center gap-3 hover:shadow-md transition-shadow hover:scale-105 transition-all duration-300 ">
-                  <div className="bg-gray-50 p-2 rounded-lg">
-                    {card.icon}
-                  </div>
-                  <p className="text-[11px] md:text-xs font-bold text-[#0B3C5D] leading-tight px-1 uppercase tracking-tight">
-                    {card.title}
-                  </p>
-                </div>
+              {(
+                [
+                  { iconType: "video", title: "Live Classes Expert Faculty" },
+                  { iconType: "clock", title: "Flexible Learning Anytime" },
+                  { iconType: "mentors", title: "Personalized Mentorship" },
+                  { iconType: "lightbulb", title: "Future Ready Skills & Values" },
+                ] as { iconType: FeatureIconType; title: string }[]
+              ).map((card, i) => (
+                <MotionReveal key={i} delay={180 + i * 70} direction="up" distance={16} className="h-full">
+                  <HeroFeatureCard title={card.title} iconType={card.iconType} />
+                </MotionReveal>
               ))}
             </div>
 
-            <div className="flex flex-col sm:flex-row gap-4 pt-4 max-md:pb-4">
-              <button
-                onClick={() => setIsModalOpen(true)}
-                className="font-body bg-[#FFC107] hover:bg-[#E0A800] text-[#1F2937] font-bold py-4 px-8 rounded-2xl shadow-lg hover:scale-105 transition-all duration-300 text-center text-base"
-              >
-                Enroll Now
-              </button>
-              <Link
-                href="#"
-                className="font-body bg-white border-2 border-[#1E5AA8] text-[#1E5AA8] hover:bg-gray-50 font-bold py-4 px-8 rounded-2xl shadow-lg hover:scale-105 transition-all duration-300 text-center text-base"
-              >
-                Explore More
-              </Link>
-            </div>
+            <MotionReveal direction="up" distance={16} delay={360}>
+              <div className="flex flex-col sm:flex-row gap-4 pt-4 max-md:pb-4 justify-center lg:justify-start">
+                <MagneticButton
+                  onClick={() => setIsModalOpen(true)}
+                  className="cursor-pointer font-body bg-[#FFC107] hover:bg-[#E0A800] text-[#1F2937] font-bold py-4 px-8 rounded-2xl shadow-lg hover:shadow-xl text-center text-base"
+                >
+                  Enroll Now
+                </MagneticButton>
+                <Link
+                  href="/#academic-programs"
+                  className="font-body bg-white/95 border-2 border-[#1E5AA8] text-[#1E5AA8] hover:bg-blue-50 font-bold py-4 px-8 rounded-2xl shadow-lg hover:scale-[1.03] transition-all duration-300 text-center text-base"
+                >
+                  Explore More
+                </Link>
+              </div>
+            </MotionReveal>
           </div>
 
           {/* Right Content - Floating Card */}
-          <div className="relative h-full hidden lg:flex items-end justify-end z-50 ">
-            <div className="absolute -bottom-20 right-0 group">
+          <div className="relative h-full hidden lg:flex items-end justify-end z-50">
+            <ParallaxLayer speed={-0.06} className="absolute -bottom-20 right-0 group">
               {/* Outer Gradient Card */}
               <div className="bg-gradient-to-br from-[#00A8A8] to-[#1E5AA8] p-2 pr-2 rounded-[1.5rem] shadow-2xl transform hover:scale-105 transition-all duration-500">
                 <div className="bg-white rounded-[1.5rem] p-6  flex items-center gap-5">
@@ -184,7 +189,7 @@ const Hero = () => {
 
               {/* Decorative Glow */}
               <div className="absolute -inset-4 bg-[#00A8A8]/20 rounded-[2.5rem] blur-xl opacity-0 group-hover:opacity-100 transition-opacity duration-500 -z-10"></div>
-            </div>
+            </ParallaxLayer>
           </div>
         </div>
       </div>

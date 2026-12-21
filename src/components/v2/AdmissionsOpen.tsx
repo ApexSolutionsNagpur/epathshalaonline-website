@@ -13,7 +13,6 @@ const AdmissionsOpen = () => {
                     </p>
                 </div>
             </div>
-
         </div>
     );
 };

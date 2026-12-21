@@ -37,10 +37,30 @@
   }
 }
 
+html {
+  scroll-behavior: smooth;
+}
+
 body {
   background: var(--background);
   color: var(--foreground);
   font-family: Inter, sans-serif;
+}
+
+::selection {
+  background-color: #1E5AA8;
+  color: #ffffff;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }
 
 .font-family-oswald {
@@ -61,6 +81,62 @@ body {
   display: inline-block;
   animation: marquee 10s linear infinite;
   white-space: nowrap;
+}
+
+@keyframes marquee-smooth {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.animate-marquee-smooth {
+  animation: marquee-smooth 32s linear infinite;
+  will-change: transform;
+}
+
+@keyframes border-spin {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-border-spin {
+  animation: border-spin 3.2s linear infinite;
+  will-change: transform;
+}
+
+@keyframes border-travel {
+  0% {
+    stroke-dashoffset: 0;
+  }
+  100% {
+    stroke-dashoffset: -100;
+  }
+}
+
+.animate-border-travel {
+  animation: border-travel 2.4s linear infinite;
+  will-change: stroke-dashoffset;
+}
+
+@keyframes strip-sweep {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(300%);
+  }
+}
+
+.animate-strip-sweep {
+  animation: strip-sweep 7s ease-in-out infinite;
+  will-change: transform;
 }
 
 .animate-bounce-slow {

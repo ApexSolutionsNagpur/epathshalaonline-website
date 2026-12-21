@@ -12,13 +12,24 @@ const Header = () => {
   const [isModalOpen, setIsModalOpen] = React.useState(false);
   const [isMenuOpen, setIsMenuOpen] = React.useState(false);
   const [activeSubMenu, setActiveSubMenu] = React.useState<string | null>(null);
+  const [openDropdown, setOpenDropdown] = React.useState<string | null>(null);
 
   React.useEffect(() => {
     const handleScroll = () => {
       setIsScrolled(window.scrollY > 50);
     };
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        setOpenDropdown(null);
+        setIsMenuOpen(false);
+      }
+    };
     window.addEventListener('scroll', handleScroll);
-    return () => window.removeEventListener('scroll', handleScroll);
+    window.addEventListener('keydown', handleKeyDown);
+    return () => {
+      window.removeEventListener('scroll', handleScroll);
+      window.removeEventListener('keydown', handleKeyDown);
+    };
   }, []);
 
   if (pathname === '/survey-form-2026') {
@@ -33,84 +44,118 @@ const Header = () => {
 
   const navLinks = [
     { name: 'Home', href: '/' },
-    { name: 'About Us', href: '#' },
-    { name: 'Academics', href: '#' },
+    { name: 'About Us', href: '/about' },
+    { name: 'Academics', href: '/#academic-programs' },
     {
       name: 'Programs',
       href: '#',
       subItems: [
-        { name: 'AI RoboticsShala', href: '/airoboticsshala' },
-        { name: 'SportsShala', href: '/sportsshala' },
-        { name: 'ArtShala', href: '/artshala' },
-        { name: 'DanceShala', href: '/danceshala' },
+        { name: 'AI RoboticsShala', href: '/airoboticsshala', desc: 'AI, Coding & Robotics' },
+        { name: 'SportsShala', href: '/sportsshala', desc: 'Online Sports & Fitness' },
+        { name: 'ArtShala', href: '/artshala', desc: 'Creative Arts & Design' },
+        { name: 'DanceShala', href: '/danceshala', desc: 'Classical & Modern Dance' },
       ]
     },
-    { name: 'Admissions', href: '#' },
+    { name: 'Admissions', href: '/#admissions' },
     { name: 'Blog', href: '#' },
-    { name: 'Contact', href: '#' },
+    { name: 'Contact', href: '#footer' },
   ];
 
   return (
     <header 
-      className={`sticky top-0 left-0 w-full z-[100] bg-white transition-all duration-300 ${
-        isScrolled ? 'shadow-lg py-1' : 'shadow-none py-2'
+      className={`sticky top-0 left-0 w-full z-[100] transition-all duration-300 ${
+        isScrolled
+          ? 'bg-white/90 backdrop-blur-md shadow-md border-b border-gray-100/80 py-1'
+          : 'bg-white shadow-none py-2'
       }`}
     >
 
-      <div className="px-6 h-25 flex items-center justify-between p-2">
+      <div className="max-w-7xl mx-auto px-4 md:px-6 h-16 md:h-20 flex items-center justify-between">
         {/* Logo */}
-        <Link href="/" className="flex items-center gap-2">
+        <Link href="/" className="flex items-center gap-2 shrink-0">
           <Image
             src="/images/logo.webp"
             alt="ePathshala Logo"
             width={612}
             height={408}
-            className="h-40 md:h-60 w-auto"
+            className="h-14 md:h-16 w-auto object-contain"
             priority
           />
         </Link>
 
         {/* Desktop Navigation */}
-        <nav className="hidden xl:flex items-center gap-6">
-          {navLinks.map((link) => (
-            <div key={link.name} className="relative group">
+        <nav className="hidden xl:flex items-center gap-6" aria-label="Main navigation">
+          {navLinks.map((link) => {
+            const isDropdownOpen = openDropdown === link.name;
+            const isSubActive = link.subItems?.some(sub => pathname === sub.href);
+            return (
+            <div
+              key={link.name}
+              className="relative group [perspective:900px]"
+              onMouseEnter={() => link.subItems && setOpenDropdown(link.name)}
+              onMouseLeave={() => link.subItems && setOpenDropdown(null)}
+            >
               {link.subItems ? (
                 <>
                   <button
-                    className={`flex items-center gap-1 text-[#1F2937] font-body font-medium tracking-wide transition-colors hover:text-[#1E5AA8] ${link.subItems.some(sub => pathname === sub.href) ? 'text-[#1E5AA8] border-b-2 border-[#1E5AA8]' : ''
-                      }`}
+                    type="button"
+                    aria-expanded={isDropdownOpen}
+                    aria-haspopup="true"
+                    onClick={() => setOpenDropdown(isDropdownOpen ? null : link.name)}
+                    className={`relative flex items-center gap-1.5 py-1.5 text-[#1F2937] font-body font-medium tracking-wide transition-all duration-300 hover:-translate-y-0.5 hover:text-[#1E5AA8] ${isSubActive ? 'text-[#1E5AA8]' : ''}`}
                   >
-                    {link.name}
-                    <ChevronDown size={14} className="group-hover:rotate-180 transition-transform duration-300" />
+                    <span>{link.name}</span>
+                    <ChevronDown size={14} className={`transition-transform duration-300 ${isDropdownOpen ? 'rotate-180 text-[#1E5AA8]' : ''}`} />
+                    <span className={`absolute bottom-0 left-0 right-0 h-[2px] rounded-full bg-[#1E5AA8] transition-transform duration-300 origin-left ${isSubActive || isDropdownOpen ? 'scale-x-100' : 'scale-x-0 group-hover:scale-x-100'}`} />
                   </button>
-                  {/* Dropdown Menu */}
-                  <div className="absolute top-full left-0 mt-2 w-48 bg-white rounded-xl shadow-xl border border-gray-100 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 z-50 py-2">
-                    {link.subItems.map((subItem) => (
-                      <Link
-                        key={subItem.name}
-                        href={subItem.href}
-                        className={`block px-4 py-2 text-sm font-medium hover:bg-gray-50 transition-colors ${pathname === subItem.href ? 'text-[#1E5AA8] bg-gray-50' : 'text-[#1F2937]'
-                          }`}
-                      >
-                        {subItem.name}
-                      </Link>
-                    ))}
+                  {/* 3D Perspective Floating Dropdown */}
+                  <div
+                    className={`absolute top-full left-0 pt-3 w-64 z-50 transition-all duration-300 ease-out origin-top ${isDropdownOpen ? 'opacity-100 visible pointer-events-auto' : 'opacity-0 invisible pointer-events-none'}`}
+                    style={{
+                      transform: isDropdownOpen
+                        ? 'rotateX(0deg) translateY(0px) translateZ(0px)'
+                        : 'rotateX(-10deg) translateY(-8px) translateZ(-16px)',
+                      transformStyle: 'preserve-3d',
+                    }}
+                  >
+                    <div className="bg-white/95 backdrop-blur-md rounded-2xl shadow-2xl border border-gray-100/90 p-2">
+                      {link.subItems.map((subItem, idx) => (
+                        <Link
+                          key={subItem.name}
+                          href={subItem.href}
+                          onClick={() => setOpenDropdown(null)}
+                          className={`block px-3.5 py-2.5 rounded-xl transition-all duration-200 hover:translate-x-1 ${pathname === subItem.href ? 'text-[#1E5AA8] bg-blue-50/80' : 'text-[#1F2937] hover:bg-gray-50/90'}`}
+                          style={{
+                            opacity: isDropdownOpen ? 1 : 0,
+                            transform: isDropdownOpen ? 'translateY(0px)' : 'translateY(6px)',
+                            transitionDelay: isDropdownOpen ? `${idx * 40}ms` : '0ms',
+                          }}
+                        >
+                          <div className="text-sm font-semibold">{subItem.name}</div>
+                          {'desc' in subItem && subItem.desc && (
+                            <div className="text-xs text-gray-500 mt-0.5">{subItem.desc}</div>
+                          )}
+                        </Link>
+                      ))}
+                    </div>
                   </div>
                 </>
               ) : (
                 <Link
                   href={link.href}
-                  className={`text-[#1F2937] font-body font-medium tracking-wide transition-colors ${isSportsShala ? 'hover:text-[#95C11F]' : isArtShala ? 'hover:text-[#ff4f87]' : isAIRoboticsShala ? 'hover:text-[#0D6EFD]' : isDanceShala ? 'hover:text-[#FF7A00]' : 'hover:text-[#1E5AA8]'
+                  className={`relative inline-block py-1.5 text-[#1F2937] font-body font-medium tracking-wide transition-all duration-300 hover:-translate-y-0.5 ${isSportsShala ? 'hover:text-[#95C11F]' : isArtShala ? 'hover:text-[#ff4f87]' : isAIRoboticsShala ? 'hover:text-[#0D6EFD]' : isDanceShala ? 'hover:text-[#FF7A00]' : 'hover:text-[#1E5AA8]'
                     } ${pathname === link.href
-                      ? (isSportsShala ? 'text-[#95C11F] border-b-2 border-[#95C11F]' : isArtShala ? 'text-[#ff4f87] border-b-2 border-[#ff4f87]' : isAIRoboticsShala ? 'text-[#0D6EFD] border-b-2 border-[#0D6EFD]' : isDanceShala ? 'text-[#FF7A00] border-b-2 border-[#FF7A00]' : 'text-[#1E5AA8] border-b-2 border-[#1E5AA8]')
+                      ? (isSportsShala ? 'text-[#95C11F]' : isArtShala ? 'text-[#ff4f87]' : isAIRoboticsShala ? 'text-[#0D6EFD]' : isDanceShala ? 'text-[#FF7A00]' : 'text-[#1E5AA8]')
                       : ''
                     }`}
                 >
                   {link.name}
+                  <span className={`absolute bottom-0 left-0 right-0 h-[2px] rounded-full transition-transform duration-300 origin-left ${isSportsShala ? 'bg-[#95C11F]' : isArtShala ? 'bg-[#ff4f87]' : isAIRoboticsShala ? 'bg-[#0D6EFD]' : isDanceShala ? 'bg-[#FF7A00]' : 'bg-[#1E5AA8]'} ${pathname === link.href ? 'scale-x-100' : 'scale-x-0 group-hover:scale-x-100'}`} />
                 </Link>
               )}
             </div>
-          ))}
+            );
+          })}
         </nav>
 
         {/* Right Actions */}
