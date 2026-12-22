@@ -102,11 +102,31 @@ const CTASection = () => {
               </svg>
             </div>
 
-            <div className="absolute left-32">
-              <div className="w-30 h-30 bg-white/10 rounded-full flex items-center justify-center backdrop-blur-md border border-white/20">
-                <PhoneCall className={`w-10 h-10 ${theme.phone}`} />
+            <a
+              href="tel:+917887889306"
+              aria-label="Call ePathshala at +91 7887889306"
+              onClick={(e) => e.stopPropagation()}
+              className="absolute left-28 z-20 group/dial"
+            >
+              <div className="relative w-28 h-28 flex items-center justify-center">
+                {/* Expanding Ring Wave 1 */}
+                <span
+                  aria-hidden="true"
+                  className="absolute inset-0 rounded-full border-2 border-[#FFC107]/50 animate-ping"
+                  style={{ animationDuration: "2.4s" }}
+                />
+                {/* Expanding Ring Wave 2 */}
+                <span
+                  aria-hidden="true"
+                  className="absolute inset-2 rounded-full border border-white/40 animate-ping"
+                  style={{ animationDuration: "2.4s", animationDelay: "0.9s" }}
+                />
+                {/* Layered Glass Dial */}
+                <div className="relative w-24 h-24 bg-[#062B5B]/60 rounded-full flex items-center justify-center backdrop-blur-md border-2 border-[#FFC107]/60 shadow-[0_0_28px_rgba(255,193,7,0.35)] group-hover/dial:scale-110 group-hover/dial:shadow-[0_0_38px_rgba(255,193,7,0.6)] transition-all duration-300">
+                  <PhoneCall className={`w-10 h-10 ${theme.phone} animate-phone-ring`} aria-hidden="true" />
+                </div>
               </div>
-            </div>
+            </a>
 
             <div className="relative z-10 pl-20 px-20">
               <div className="inline-block bg-white/10 backdrop-blur-sm text-white font-bold px-3 py-1 rounded-full text-xs mb-4 border border-white/20 tracking-wider uppercase">
