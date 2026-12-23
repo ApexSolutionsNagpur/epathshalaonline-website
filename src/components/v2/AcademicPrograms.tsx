@@ -58,7 +58,7 @@ const AcademicPrograms = () => {
       <div className="max-w-7xl mx-auto">
         <MotionReveal direction="up" distance={20}>
           <div className="text-center mb-14">
-            <h2 className="text-2xl md:text-4xl font-extrabold text-[#0B3C5D] mb-4">
+            <h2 className="section-heading text-2xl sm:text-3xl md:text-4xl mb-4">
               <TextRevealWords text="OUR" />{" "}
               <span className="text-[#1E5AA8]">
                 <TextRevealWords text="ACADEMIC PROGRAMS" delayStepMs={70} />

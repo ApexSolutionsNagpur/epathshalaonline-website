@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Inter, Poppins, Oswald, Noto_Sans } from "next/font/google";
+import { Plus_Jakarta_Sans, Playwrite_AU_QLD, Oswald, Noto_Sans } from "next/font/google";
 import "./globals.css";
 import Header from "@/components/v2/Header";
 import "slick-carousel/slick/slick.css";
@@ -12,19 +12,18 @@ import Analytics from "@/components/analytics/Analytics";
 import RouteTracker from "@/components/analytics/RouteTracker";
 import CookieConsent from "@/components/v2/CookieConsent";
 
-const inter = Inter({
-  variable: "--font-inter",
+const plusJakartaSans = Plus_Jakarta_Sans({
+  variable: "--font-plus-jakarta",
   subsets: ["latin"],
+  weight: ["400", "500", "600", "700", "800"],
   display: "swap",
   preload: true,
 });
 
-const poppins = Poppins({
-  variable: "--font-poppins",
-  subsets: ["latin"],
-  weight: ["400", "600", "700"],
+const playwriteAuQld = Playwrite_AU_QLD({
+  variable: "--font-decorative",
+  weight: ["400"],
   display: "swap",
-  preload: true,
 });
 
 const oswald = Oswald({
@@ -137,7 +136,7 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body
-        className={`${inter.variable} ${poppins.variable} ${oswald.variable} ${notoSans.variable} antialiased font-body`}
+        className={`${plusJakartaSans.variable} ${playwriteAuQld.variable} ${oswald.variable} ${notoSans.variable} antialiased font-body`}
       >
         <Analytics />
         <RouteTracker />

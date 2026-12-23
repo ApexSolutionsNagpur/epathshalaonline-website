@@ -78,7 +78,7 @@ const Header = () => {
             alt="ePathshala Logo"
             width={612}
             height={408}
-            className="h-14 md:h-16 w-auto object-contain"
+            className="h-16 sm:h-18 md:h-20 w-auto object-contain"
             priority
           />
         </Link>

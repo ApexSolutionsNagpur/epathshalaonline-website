@@ -154,8 +154,11 @@ const SuccessSection = () => {
           <span className="text-[#FF7A18] font-heading font-bold text-xs md:text-sm tracking-[0.2em] uppercase">
             20+ YEARS OF EXCELLENCE
           </span>
-          <h2 className="text-3xl md:text-5xl font-extrabold text-[#0B3C5D] leading-[1.12] font-heading mt-3">
-            <TextRevealWords text="LEADING CBSE ACADEMIC SUCCESS FOR TWO DECADES" delayStepMs={45} />
+          <h2 className="section-heading text-2xl sm:text-3xl md:text-4xl mt-3">
+            <TextRevealWords text="LEADING CBSE ACADEMIC" delayStepMs={45} />{" "}
+            <span className="text-[#1E5AA8]">
+              <TextRevealWords text="SUCCESS FOR TWO DECADES" delayStepMs={55} />
+            </span>
           </h2>
           <div className="w-20 h-1 bg-[#FFC107] mx-auto mt-5 rounded-full" />
         </div>
@@ -213,7 +216,7 @@ const SuccessSection = () => {
                           {chapter.label}
                         </span>
                       </div>
-                      <h3 className="text-2xl md:text-3xl font-extrabold text-[#0B3C5D] font-heading leading-snug mb-3">
+                      <h3 className="text-2xl md:text-3xl font-bold text-[#0B3C5D] font-heading tracking-[-0.025em] leading-[1.15] mb-3">
                         {chapter.title}
                       </h3>
                       <p className="text-[#5F6675] text-sm md:text-base leading-relaxed font-body mb-4">

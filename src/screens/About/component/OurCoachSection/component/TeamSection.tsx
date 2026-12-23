@@ -15,17 +15,17 @@ const teamData: TeamMember[] = [
   {
     name: "Ryan Cole",
     role: "Head Coach",
-    image: "/images/heroimages.webp",
+    image: "/images/story/expert-teacher.jpg",
   },
   {
     name: "Amanda Lee",
     role: "Assistant Coach",
-    image: "/images/heroimages.webp",
+    image: "/images/story/personalised-learning.jpg",
   },
   {
     name: "Daniel Smith",
     role: "Fitness Trainer",
-    image: "/images/heroimages.webp",
+    image: "/images/story/school-sports.jpg",
   },
 ];
 

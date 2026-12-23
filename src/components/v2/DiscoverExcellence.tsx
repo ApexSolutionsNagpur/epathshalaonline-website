@@ -163,7 +163,7 @@ const DiscoverExcellence = () => {
     <section className="py-12 px-4 md:px-14 bg-white">
       <div className="max-w-7xl mx-auto">
         <div className="text-center mb-14">
-          <h2 className="text-3xl md:text-4xl font-extrabold text-[#0B3C5D] mb-4">
+          <h2 className="section-heading text-2xl sm:text-3xl md:text-4xl mb-4">
             <TextRevealWords text="DISCOVER" />{" "}
             <span className="text-[#1E5AA8]">
               <TextRevealWords text="EXCELLENCE" delayStepMs={70} />

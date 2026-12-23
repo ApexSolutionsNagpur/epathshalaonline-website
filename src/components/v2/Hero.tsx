@@ -1,9 +1,8 @@
 import React, { useState } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
-import { GraduationCap } from 'lucide-react';
 import DemoClassModal from './DemoClassModal';
-import { MotionReveal, MagneticButton, ParallaxLayer } from '@/components/ui/MotionPrimitives';
+import { MotionReveal, MagneticButton } from '@/components/ui/MotionPrimitives';
 import HeroFeatureCard, { type FeatureIconType } from './HeroFeatureCard';
 
 const Hero = () => {
@@ -69,41 +68,6 @@ const Hero = () => {
           className="w-full h-auto"
           sizes="100vw"
         />
-        {/* Transparent Clickable Area for Enroll Now on Mobile */}
-        {/* <button
-          onClick={() => setIsModalOpen(true)}
-          className="absolute bottom-16 left-20 w-fit   cursor-pointer font-body bg-[#FFC107] hover:bg-[#E0A800] text-[#1F2937] font-bold py-4 uppercase px-12 rounded-2xl shadow-lg hover:scale-105 transition-all duration-300 text-center text-lg"
-        >
-          Enroll Now
-        </button> */}
-
-        <div className="relative h-full flex items-end justify-end z-50 ">
-          <div className="absolute bottom-8 right-2 group">
-            {/* Outer Gradient Card */}
-            <div className="bg-gradient-to-br from-[#00A8A8] to-[#1E5AA8] p-2 pr-2 rounded-[1.5rem] shadow-2xl transform hover:scale-105 transition-all duration-500">
-              <div className="bg-white rounded-[1.5rem] p-6  flex items-center gap-5">
-                {/* Icon Container */}
-                <div className="">
-                  <GraduationCap className="w-10 h-10 text-[#0B3C5D]" />
-                </div>
-
-                {/* Text Content */}
-                <div>
-                  <div className="text-[#0B3C5D] font-extrabold text-xl leading-tight tracking-tight uppercase">
-                    Flexible <br /> Learning
-                  </div>
-                  <div className="flex items-center gap-2 mt-1 text-[#005F6B] font-bold text-xs">
-                    <span className="w-4 h-[2px] bg-[#005F6B]"></span>
-                    BETTER FUTURE
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            {/* Decorative Glow */}
-            <div className="absolute -inset-4 bg-[#00A8A8]/20 rounded-[2.5rem] blur-xl opacity-0 group-hover:opacity-100 transition-opacity duration-500 -z-10"></div>
-          </div>
-        </div>
       </div>
 
       <div className="hidden md:block relative z-20 px-4  md:px-14 py-8 md:py-16">
@@ -163,34 +127,8 @@ const Hero = () => {
             </MotionReveal>
           </div>
 
-          {/* Right Content - Floating Card */}
-          <div className="relative h-full hidden lg:flex items-end justify-end z-50">
-            <ParallaxLayer speed={-0.06} className="absolute -bottom-20 right-0 group">
-              {/* Outer Gradient Card */}
-              <div className="bg-gradient-to-br from-[#00A8A8] to-[#1E5AA8] p-2 pr-2 rounded-[1.5rem] shadow-2xl transform hover:scale-105 transition-all duration-500">
-                <div className="bg-white rounded-[1.5rem] p-6  flex items-center gap-5">
-                  {/* Icon Container */}
-                  <div className="">
-                    <GraduationCap className="w-10 h-10 text-[#0B3C5D]" />
-                  </div>
-
-                  {/* Text Content */}
-                  <div>
-                    <div className="text-[#0B3C5D] font-extrabold text-xl leading-tight tracking-tight uppercase">
-                      Flexible <br /> Learning
-                    </div>
-                    <div className="flex items-center gap-2 mt-1 text-[#00A8A8] font-bold text-xs">
-                      <span className="w-4 h-[2px] bg-[#00A8A8]"></span>
-                      BETTER FUTURE
-                    </div>
-                  </div>
-                </div>
-              </div>
-
-              {/* Decorative Glow */}
-              <div className="absolute -inset-4 bg-[#00A8A8]/20 rounded-[2.5rem] blur-xl opacity-0 group-hover:opacity-100 transition-opacity duration-500 -z-10"></div>
-            </ParallaxLayer>
-          </div>
+          {/* Right Content Spacer */}
+          <div className="relative h-full hidden lg:block" />
         </div>
       </div>
 

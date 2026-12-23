@@ -89,7 +89,7 @@ export default function FacilitiesSection() {
             <p className="text-blue-600 uppercase tracking-widest text-sm font-semibold mb-3">
               Skill Development
             </p>
-            <h2 className="text-3xl md:text-5xl font-extrabold text-[#0f172a] leading-tight">
+            <h2 className="section-heading text-2xl sm:text-3xl md:text-4xl">
               <span className="text-[#1E5AA8]">
                 <TextRevealWords text="One School." />
               </span>{" "}
