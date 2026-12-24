@@ -14,14 +14,13 @@ import FacilitiesSection from './FacilitiesSection';
 import DemoClassModal from './DemoClassModal';
 import { useFirstScrollPopup } from '@/hooks/useFirstScrollPopup';
 import CTASection from '../EnrollCTA/CTASection';
-import { MotionReveal, ScrollProgressBar } from '@/components/ui/MotionPrimitives';
+import { MotionReveal } from '@/components/ui/MotionPrimitives';
 
 const HomePageV2 = () => {
   const { isOpen, closeModal } = useFirstScrollPopup(500);
 
   return (
     <div className="font-sans antialiased text-[#1F2937] bg-[#F5F7FA] min-h-screen">
-      <ScrollProgressBar />
       <main className="overflow-x-hidden">
         <Hero />
         <MotionReveal direction="up" distance={20}>

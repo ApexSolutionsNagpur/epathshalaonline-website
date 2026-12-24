@@ -5,6 +5,7 @@ import Image from 'next/image';
 import { Phone, ChevronDown, Menu, X } from 'lucide-react';
 import { usePathname } from 'next/navigation';
 import DemoClassModal from './DemoClassModal';
+import { ScrollProgressBar } from '@/components/ui/MotionPrimitives';
 
 const Header = () => {
   const pathname = usePathname();
@@ -45,7 +46,7 @@ const Header = () => {
   const navLinks = [
     { name: 'Home', href: '/' },
     { name: 'About Us', href: '/about' },
-    { name: 'Academics', href: '/#academic-programs' },
+    { name: 'Academics', href: '/academics' },
     {
       name: 'Programs',
       href: '#',
@@ -56,13 +57,15 @@ const Header = () => {
         { name: 'DanceShala', href: '/danceshala', desc: 'Classical & Modern Dance' },
       ]
     },
-    { name: 'Admissions', href: '/#admissions' },
-    { name: 'Blog', href: '#' },
-    { name: 'Contact', href: '#footer' },
+    { name: 'Admissions', href: '/admissions' },
+    { name: 'Blog', href: '/blog' },
+    { name: 'Contact', href: '/contact' },
   ];
 
   return (
-    <header 
+    <>
+      <ScrollProgressBar />
+      <header 
       className={`sticky top-0 left-0 w-full z-[100] transition-all duration-300 ${
         isScrolled
           ? 'bg-white/90 backdrop-blur-md shadow-md border-b border-gray-100/80 py-1'
@@ -78,7 +81,7 @@ const Header = () => {
             alt="ePathshala Logo"
             width={612}
             height={408}
-            className="h-16 sm:h-18 md:h-20 w-auto object-contain"
+            className="h-20 md:h-24 w-auto object-contain"
             priority
           />
         </Link>
@@ -290,6 +293,7 @@ const Header = () => {
 
       <DemoClassModal isOpen={isModalOpen} onClose={() => setIsModalOpen(false)} />
     </header>
+    </>
   );
 };
 

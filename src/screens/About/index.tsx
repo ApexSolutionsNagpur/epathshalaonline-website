@@ -1,38 +1,15 @@
 "use client";
 
 import React, { useState } from "react";
-import Image from "next/image";
-import Link from "next/link";
-import { ChevronDown, ArrowRight } from "lucide-react";
+import { ChevronDown } from "lucide-react";
 import HeroSection from "./component/HeroSection";
 import OurCoachSection from "./component/OurCoachSection";
 import WhoWeAreSection from "./component/WhoWeAre";
 import SectionContainer from "@/components/SectionContainer";
 import WhyJoinSectionScreen from "./component/WhyJoinSection";
 import GetStartedSectionScreen from "./component/GetStartedSection";
-
-const LEARNING_STEPS = [
-  {
-    step: "01",
-    title: "Admission & Onboarding",
-    desc: "Simple online registration, grade placement, and orientation for students and parents.",
-  },
-  {
-    step: "02",
-    title: "Structured Timetable",
-    desc: "Daily class schedule and assignment calendar designed for balanced academic focus.",
-  },
-  {
-    step: "03",
-    title: "Live & Recorded Classes",
-    desc: "Interactive sessions with experienced CBSE faculty plus recorded access anytime.",
-  },
-  {
-    step: "04",
-    title: "Assessments & Feedback",
-    desc: "Regular assessments and personalized feedback to track progress and build confidence.",
-  },
-];
+import HowItWorksSection from "./component/HowItWorksSection";
+import BeyondAcademicsSection from "./component/BeyondAcademicsSection";
 
 const SHALA_PROGRAMS = [
   {
@@ -92,79 +69,11 @@ export default function AboutPage() {
         {/* 02. Who We Are & Vision/Mission */}
         <WhoWeAreSection />
 
-        {/* 03. How ePathshala Learning Works */}
-        <section className="py-12 md:py-16 border-t border-gray-100">
-          <div className="text-center mb-10">
-            <span className="text-[#00A8A8] font-heading font-bold text-xs tracking-[0.2em] uppercase">
-              THE LEARNING JOURNEY
-            </span>
-            <h2 className="section-heading text-2xl sm:text-3xl md:text-4xl mt-2">
-              HOW <span className="text-[#1E5AA8]">ePATHSHALA</span> WORKS
-            </h2>
-            <div className="w-20 h-1 bg-[#FFC107] mx-auto mt-4 rounded-full" />
-          </div>
+        {/* 03. How ePathshala Learning Works — Interactive Learning Journey */}
+        <HowItWorksSection />
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-            {LEARNING_STEPS.map((item) => (
-              <div
-                key={item.step}
-                className="bg-[#F8FAFC] rounded-2xl p-6 border border-gray-200/80"
-              >
-                <span className="font-oswald text-lg font-bold text-[#1E5AA8]">
-                  {item.step}
-                </span>
-                <h3 className="text-lg font-bold text-[#0B3C5D] font-heading mt-2 mb-2">
-                  {item.title}
-                </h3>
-                <p className="text-sm text-[#5F6675] leading-relaxed font-body">
-                  {item.desc}
-                </p>
-              </div>
-            ))}
-          </div>
-        </section>
-
-        {/* 04. Beyond Academics */}
-        <section className="py-12 md:py-16 border-t border-gray-100">
-          <div className="text-center mb-10">
-            <span className="text-[#00A8A8] font-heading font-bold text-xs tracking-[0.2em] uppercase">
-              HOLISTIC DEVELOPMENT
-            </span>
-            <h2 className="section-heading text-2xl sm:text-3xl md:text-4xl mt-2">
-              BEYOND <span className="text-[#1E5AA8]">ACADEMICS</span>
-            </h2>
-            <div className="w-20 h-1 bg-[#FFC107] mx-auto mt-4 rounded-full" />
-          </div>
-
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-            {SHALA_PROGRAMS.map((prog) => (
-              <Link
-                key={prog.title}
-                href={prog.href}
-                className="group block rounded-2xl overflow-hidden border border-gray-200/80 bg-white shadow-sm"
-              >
-                <div className="relative h-44 w-full overflow-hidden">
-                  <Image
-                    src={prog.image}
-                    alt={prog.title}
-                    fill
-                    sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
-                    className="object-cover"
-                  />
-                </div>
-                <div className="p-5">
-                  <h3 className="text-base font-bold text-[#0B3C5D] font-heading flex items-center justify-between">
-                    <span>{prog.title}</span>
-                    <ArrowRight className="w-4 h-4 text-[#1E5AA8]" />
-                  </h3>
-                  <p className="text-xs text-[#5F6675] mt-1.5 leading-relaxed">
-                    {prog.desc}
-                  </p>
-                </div>
-              </Link>
-            ))}
-          </div>
-        </section>
+        {/* 04. Beyond Academics — Asymmetric Editorial Showcase */}
+        <BeyondAcademicsSection />
 
         {/* 05. Our Team / Coaches */}
         <OurCoachSection />
