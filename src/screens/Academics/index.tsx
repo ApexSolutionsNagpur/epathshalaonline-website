@@ -252,10 +252,7 @@ export default function AcademicsScreen() {
     }
     const observer = new IntersectionObserver(
       ([entry]) => {
-        if (entry.isIntersecting) {
-          setMethodologyVisible(true);
-          observer.disconnect();
-        }
+        setMethodologyVisible(entry.isIntersecting);
       },
       { threshold: 0.15 }
     );
@@ -663,6 +660,11 @@ export default function AcademicsScreen() {
           </div>
 
           <div ref={methodologyRef} className="relative max-w-4xl mx-auto">
+            {/* Subtle Unfilled Base Timeline Line */}
+            <div
+              className="hidden md:block absolute left-1/2 -translate-x-1/2 top-2 bottom-2 w-0.5 bg-gray-200/70"
+              aria-hidden="true"
+            />
             {/* Central Vertical Timeline Line */}
             <div
               className={`hidden md:block absolute left-1/2 -translate-x-1/2 top-2 bottom-2 w-0.5 bg-gradient-to-b from-[#FFC107] via-[#00A8A8] to-[#1E5AA8] origin-top transition-transform duration-1000 ease-out motion-reduce:transition-none motion-reduce:scale-y-100 ${
@@ -681,14 +683,20 @@ export default function AcademicsScreen() {
                   >
                     {/* Central Timeline Node */}
                     <div
-                      className={`hidden md:flex absolute left-1/2 -translate-x-1/2 w-3.5 h-3.5 rounded-full border-2 border-white shadow-sm z-10 ${
+                      style={{ transitionDelay: methodologyVisible ? `${idx * 160}ms` : "0ms" }}
+                      className={`hidden md:flex absolute left-1/2 -translate-x-1/2 w-3.5 h-3.5 rounded-full border-2 border-white shadow-sm z-10 transition-all duration-500 ease-out motion-reduce:transition-none motion-reduce:scale-100 motion-reduce:opacity-100 ${
                         idx % 2 === 0 ? "bg-[#FFC107]" : "bg-[#00A8A8]"
-                      }`}
+                      } ${methodologyVisible ? "scale-100 opacity-100" : "scale-0 opacity-0"}`}
                       aria-hidden="true"
                     />
 
                     {/* Left Card: Teaching Methodology */}
-                    <MotionReveal direction="right" distance={80} duration={800} delay={idx * 160}>
+                    <div
+                      style={{ transitionDelay: methodologyVisible ? `${idx * 160}ms` : "0ms" }}
+                      className={`transition-all duration-700 ease-out motion-reduce:transition-none motion-reduce:transform-none motion-reduce:opacity-100 ${
+                        methodologyVisible ? "translate-x-0 opacity-100" : "-translate-x-12 opacity-0"
+                      }`}
+                    >
                       <div className="group rounded-2xl p-3.5 sm:p-4 border shadow-sm hover:shadow-md transition-all duration-300 hover:-translate-y-0.5 flex items-center gap-3.5 bg-[#FFFDF2] border-[#FEF08A] hover:border-[#FFC107]">
                         <span className="w-9 h-9 rounded-xl flex items-center justify-center shrink-0 transition-transform duration-300 group-hover:scale-110 bg-[#FFC107] text-[#0B3C5D]">
                           <CheckCircle2 className="w-4 h-4" aria-hidden="true" />
@@ -702,10 +710,15 @@ export default function AcademicsScreen() {
                           </h3>
                         </div>
                       </div>
-                    </MotionReveal>
+                    </div>
 
                     {/* Right Card: Assessment & Evaluation */}
-                    <MotionReveal direction="left" distance={80} duration={800} delay={idx * 160 + 80}>
+                    <div
+                      style={{ transitionDelay: methodologyVisible ? `${idx * 160 + 80}ms` : "0ms" }}
+                      className={`transition-all duration-700 ease-out motion-reduce:transition-none motion-reduce:transform-none motion-reduce:opacity-100 ${
+                        methodologyVisible ? "translate-x-0 opacity-100" : "translate-x-12 opacity-0"
+                      }`}
+                    >
                       <div className="group rounded-2xl p-3.5 sm:p-4 border shadow-sm hover:shadow-md transition-all duration-300 hover:-translate-y-0.5 flex items-center gap-3.5 bg-[#F4F8FF] border-[#DCE8F5] hover:border-[#00A8A8]">
                         <span className="w-9 h-9 rounded-xl flex items-center justify-center shrink-0 transition-transform duration-300 group-hover:scale-110 bg-[#00A8A8] text-white">
                           <CheckCircle2 className="w-4 h-4" aria-hidden="true" />
@@ -719,7 +732,7 @@ export default function AcademicsScreen() {
                           </h3>
                         </div>
                       </div>
-                    </MotionReveal>
+                    </div>
                   </div>
                 );
               })}
