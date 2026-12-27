@@ -77,9 +77,9 @@ export default function WhyJoinSectionScreen() {
           </div>
         </MotionReveal>
 
-        {/* Responsive Comparison Table */}
+        {/* Responsive Comparison Table (Desktop & Tablet) */}
         <MotionReveal direction="up" distance={18} delay={80}>
-          <div className="overflow-x-auto pb-2">
+          <div className="hidden md:block overflow-x-auto pb-2">
             <div className="min-w-[720px] rounded-3xl border border-gray-200/80 bg-white shadow-sm overflow-hidden">
               {/* Table Header */}
               <div className="grid grid-cols-12 border-b border-gray-200/80 bg-[#F8FAFC]">
@@ -140,6 +140,60 @@ export default function WhyJoinSectionScreen() {
                 ))}
               </div>
             </div>
+          </div>
+
+          {/* Mobile Vertical Stacked Comparison Cards */}
+          <div className="md:hidden space-y-4">
+            {COMPARISON_ROWS.map((row) => (
+              <div
+                key={row.category}
+                className="rounded-2xl border border-gray-200/80 bg-white shadow-sm overflow-hidden"
+              >
+                <div className="px-4 py-3.5 bg-[#F8FAFC] border-b border-gray-200/70 flex items-center gap-2.5">
+                  <span className="shrink-0">{row.icon}</span>
+                  <h3 className="text-sm font-extrabold text-[#0B3C5D] font-heading">
+                    {row.category}
+                  </h3>
+                </div>
+                <div className="divide-y divide-gray-100">
+                  <div className="p-4">
+                    <span className="block text-[10px] font-bold uppercase tracking-wider text-[#64748B] mb-1">
+                      Traditional Offline School
+                    </span>
+                    <p className="text-xs text-[#5F6675] leading-relaxed font-body">
+                      {row.offline}
+                    </p>
+                  </div>
+                  <div className="p-4">
+                    <span className="block text-[10px] font-bold uppercase tracking-wider text-[#64748B] mb-1">
+                      Typical Online School
+                    </span>
+                    <p className="text-xs text-[#5F6675] leading-relaxed font-body">
+                      {row.typicalOnline}
+                    </p>
+                  </div>
+                  <div className="p-4 bg-[#EFF6FF]/70 border-l-4 border-[#1E5AA8]">
+                    <div className="flex items-center justify-between mb-1">
+                      <span className="text-[11px] font-extrabold uppercase tracking-wider text-[#0B3C5D]">
+                        ePathshala
+                      </span>
+                      <span className="text-[9px] font-bold uppercase tracking-wider bg-[#FFC107] text-[#0B3C5D] px-2 py-0.5 rounded-full">
+                        Verified
+                      </span>
+                    </div>
+                    <div className="flex items-start gap-2 mt-1">
+                      <CheckCircle2
+                        className="w-4 h-4 text-[#00A8A8] shrink-0 mt-0.5"
+                        aria-hidden="true"
+                      />
+                      <p className="text-xs font-medium text-[#0B3C5D] leading-relaxed font-body">
+                        {row.epathshala}
+                      </p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            ))}
           </div>
         </MotionReveal>
       </div>

@@ -511,7 +511,7 @@ export default function AdmissionsScreen() {
               return (
                 <div
                   key={item.title}
-                  className="group relative p-4 -mx-4 rounded-2xl hover:bg-[#F8FAFC]/80 transition-colors duration-300"
+                  className="group relative p-4 sm:-mx-4 rounded-2xl hover:bg-[#F8FAFC]/80 transition-colors duration-300"
                 >
                   {/* Animated Top Divider */}
                   <div
@@ -575,7 +575,7 @@ export default function AdmissionsScreen() {
         {/* 3. Admission Overview */}
         <section ref={overviewRef} className="py-14 md:py-20 border-b border-gray-100">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
-            <div className="lg:col-span-5">
+            <div className="lg:col-span-5 min-w-0">
               <div
                 style={{ transitionDelay: overviewVisible ? "0ms" : "0ms" }}
                 className={`transition-all duration-500 ease-out motion-reduce:transition-none motion-reduce:transform-none motion-reduce:opacity-100 ${
@@ -625,7 +625,7 @@ export default function AdmissionsScreen() {
               </div>
             </div>
 
-            <div className="lg:col-span-7 rounded-3xl p-4 sm:p-5 bg-[#F8FAFC]/80 border border-gray-200/70">
+            <div className="lg:col-span-7 min-w-0 rounded-3xl p-4 sm:p-5 bg-[#F8FAFC]/80 border border-gray-200/70">
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 {[
                   {
@@ -807,7 +807,7 @@ export default function AdmissionsScreen() {
         <section ref={eligDocsRef} className="py-14 md:py-20 border-b border-gray-100 overflow-x-clip">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10">
             {/* Eligibility */}
-            <div className="lg:col-span-5">
+            <div className="lg:col-span-5 min-w-0">
               <span
                 className={`inline-block text-xs font-bold tracking-[0.22em] uppercase text-[#00A8A8] transition-opacity duration-500 motion-reduce:transition-none motion-reduce:opacity-100 ${
                   eligDocsVisible ? "opacity-100" : "opacity-0"
@@ -887,7 +887,7 @@ export default function AdmissionsScreen() {
             </div>
 
             {/* Required Documents */}
-            <div className="lg:col-span-7 lg:border-l lg:border-gray-200/70 lg:pl-10">
+            <div className="lg:col-span-7 min-w-0 lg:border-l lg:border-gray-200/70 lg:pl-10">
               <span
                 className={`inline-block text-xs font-bold tracking-[0.22em] uppercase text-[#00A8A8] transition-opacity duration-500 motion-reduce:transition-none motion-reduce:opacity-100 ${
                   eligDocsVisible ? "opacity-100" : "opacity-0"
@@ -1558,7 +1558,7 @@ export default function AdmissionsScreen() {
                 </div>
               </MotionReveal>
             </div>
-            <div className="lg:col-span-5">
+            <div className="lg:col-span-5 min-w-0">
               <MotionReveal direction="up" distance={18} delay={100}>
                 <div className="relative mx-auto max-w-md lg:max-w-none">
                   <div

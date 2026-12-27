@@ -21,7 +21,7 @@ const FeaturesRow = () => {
           observer.unobserve(el);
         }
       },
-      { threshold: 0.2 }
+      { threshold: 0.01 }
     );
     observer.observe(el);
     return () => observer.disconnect();
@@ -37,7 +37,7 @@ const FeaturesRow = () => {
   return (
     <div
       ref={sectionRef}
-      className="bg-[#0B3C5D] py-4 relative z-20 shadow-xl border-y border-white/10 -mt-8 md:mt-0 max-md:rounded-4xl overflow-hidden"
+      className="bg-[#0B3C5D] py-5 md:py-4 relative z-20 shadow-xl border-y border-white/10 mt-4 mb-8 md:my-0 max-md:rounded-4xl overflow-hidden"
     >
       {/* Subtle Horizontal Gradient Light Sweep */}
       <div
@@ -45,25 +45,22 @@ const FeaturesRow = () => {
         className="pointer-events-none absolute inset-y-0 left-0 w-1/3 bg-gradient-to-r from-transparent via-cyan-300/15 to-transparent blur-xl animate-strip-sweep"
       />
 
-      <div className="px-4 md:px-32 relative z-10">
-        <div className="grid grid-cols-2 md:grid-cols-4">
+      <div className="px-4 sm:px-6 lg:px-16 xl:px-32 relative z-10">
+        <div className="grid grid-cols-1 md:grid-cols-4 divide-y divide-white/10 md:divide-y-0">
           {features.map((feature, index) => (
             <div
               key={index}
-              className={`relative flex items-center gap-3 p-4 md:p-6
-                ${index % 2 === 0 ? "border-r" : ""} 
-                ${index < 2 ? "border-b" : ""} 
-                md:border-none border-white/10`}
+              className="relative min-w-0 flex items-center px-3 py-3.5 md:p-6"
             >
-              <div className="flex items-center gap-3 w-full">
-                {/* Static Icon Container - Unchanged */}
-                <div className="bg-white/10 p-3 rounded-2xl shadow-lg border border-white/10 backdrop-blur-sm shrink-0">
+              <div className="flex items-center gap-3.5 w-full min-w-0">
+                {/* Static Icon Container */}
+                <div className="w-11 h-11 md:w-14 md:h-14 bg-white/10 rounded-2xl shadow-lg border border-white/10 backdrop-blur-sm shrink-0 flex items-center justify-center">
                   <div className="text-white">{feature.icon}</div>
                 </div>
 
                 {/* Animated Text Label */}
                 <span
-                  className="text-white font-bold text-[10px] md:text-sm leading-tight uppercase tracking-wide transition-all duration-600 ease-out"
+                  className="text-white font-bold text-xs md:text-sm leading-tight uppercase tracking-wide transition-all duration-600 ease-out break-words"
                   style={{
                     opacity: visible ? 1 : 0,
                     transform: visible ? "translateY(0px)" : "translateY(10px)",

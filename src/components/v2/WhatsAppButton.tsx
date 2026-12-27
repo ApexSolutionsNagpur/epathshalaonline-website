@@ -10,7 +10,11 @@ const WhatsAppButton = () => {
       target="_blank"
       rel="noopener noreferrer"
       aria-label="Chat with us on WhatsApp"
-      className="group fixed bottom-24 md:bottom-8 right-5 md:right-6 z-50 flex items-center justify-center"
+      style={{
+        right: "max(16px, env(safe-area-inset-right))",
+        bottom: "max(84px, calc(env(safe-area-inset-bottom) + 76px))",
+      }}
+      className="group fixed z-50 flex items-center justify-center"
     >
       {/* Pulse Orbit Ring 1 */}
       <span

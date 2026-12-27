@@ -261,7 +261,7 @@ export default function AcademicsScreen() {
   }, []);
 
   return (
-    <main className="bg-white">
+    <main className="bg-white overflow-x-clip">
       {/* SECTION 1 — Full-Width Background Hero */}
       <section
         className="relative py-16 md:py-24 border-b border-gray-100 overflow-x-clip bg-cover bg-[position:75%_center] md:bg-right bg-no-repeat"
@@ -269,26 +269,26 @@ export default function AcademicsScreen() {
       >
         {/* Soft White Left-to-Right Gradient Overlay for Text Readability */}
         <div
-          className="absolute inset-0 bg-gradient-to-r from-white via-white/90 sm:via-white/80 to-transparent pointer-events-none"
+          className="absolute inset-0 bg-white/90 md:bg-transparent md:bg-gradient-to-r md:from-white md:via-white/85 md:to-transparent pointer-events-none"
           aria-hidden="true"
         />
 
         <SectionContainer className="relative z-10">
-          <div className="max-w-2xl text-left">
+          <div className="w-full max-w-2xl min-w-0 text-left px-4 min-[375px]:px-5 sm:px-6 md:px-0">
             <MotionReveal direction="up" distance={14}>
               <span className="inline-block text-xs font-bold tracking-[0.22em] uppercase text-[#00A8A8]">
                 ACADEMICS AT ePATHSHALA
               </span>
-              <h1 className="section-heading text-3xl sm:text-4xl md:text-5xl leading-tight mt-2">
+              <h1 className="section-heading text-2xl sm:text-4xl md:text-5xl leading-tight mt-3 break-words">
                 <TextRevealWords text="BUILDING KNOWLEDGE." delayStepMs={45} />{" "}
                 <span className="text-[#1E5AA8]">
                   <TextRevealWords text="INSPIRING FUTURES." delayStepMs={50} />
                 </span>
               </h1>
-              <p className="text-sm md:text-base text-[#334155] leading-relaxed font-body mt-4 max-w-xl">
+              <p className="text-sm md:text-base text-[#334155] leading-relaxed font-body mt-5 max-w-xl">
                 Quality education for Grades 1 to 10 focused on conceptual understanding, NEP 2020 principles, and holistic student development.
               </p>
-              <div className="mt-6 flex flex-wrap gap-4">
+              <div className="mt-7 flex flex-wrap gap-4">
                 <a
                   href="#academic-structure"
                   className="inline-flex items-center gap-2 bg-[#FFC107] hover:bg-[#FFB300] text-[#0B3C5D] font-heading font-extrabold text-xs sm:text-sm uppercase tracking-wider px-6 py-3 rounded-full shadow-sm hover:shadow-md transition-all duration-300 hover:-translate-y-0.5"

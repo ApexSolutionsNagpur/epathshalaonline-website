@@ -16,6 +16,13 @@ const Header = () => {
   const [openDropdown, setOpenDropdown] = React.useState<string | null>(null);
 
   React.useEffect(() => {
+    document.body.style.overflow = isMenuOpen ? "hidden" : "";
+    return () => {
+      document.body.style.overflow = "";
+    };
+  }, [isMenuOpen]);
+
+  React.useEffect(() => {
     const handleScroll = () => {
       setIsScrolled(window.scrollY > 50);
     };
@@ -77,11 +84,11 @@ const Header = () => {
         {/* Logo */}
         <Link href="/" className="flex items-center gap-2 shrink-0">
           <Image
-            src="/images/logo.webp"
+            src="/images/logo-cropped.webp"
             alt="ePathshala Logo"
-            width={612}
-            height={408}
-            className="h-20 md:h-24 w-auto object-contain"
+            width={442}
+            height={126}
+            className="h-10 min-[375px]:h-11 md:h-12 w-auto object-contain"
             priority
           />
         </Link>
@@ -199,27 +206,29 @@ const Header = () => {
           </button>
         </div>
       </div>
+    </header>
 
       {/* Mobile Menu Overlay */}
       <div
-        className={`fixed inset-0 z-[200] bg-white transform transition-transform duration-300 ease-in-out ${isMenuOpen ? 'translate-x-0' : 'translate-x-full'
-          } md:hidden overflow-y-auto`}
+        className={`fixed inset-0 h-[100dvh] z-[200] bg-white transform transition-transform duration-300 ease-in-out ${isMenuOpen ? 'translate-x-0' : 'translate-x-full'
+          } xl:hidden overflow-y-auto`}
       >
         <div className="p-6">
           <div className="flex items-center justify-between mb-8">
             <Link href="/" onClick={() => setIsMenuOpen(false)}>
               <Image
-                src="/images/logo.webp"
+                src="/images/logo-cropped.webp"
                 alt="ePathshala Logo"
-                width={200}
-                height={200}
-                className="h-60 md:h-60 w-auto"
+                width={442}
+                height={126}
+                className="h-10 min-[375px]:h-11 sm:h-12 w-auto object-contain"
                 priority
               />
             </Link>
             <button
               onClick={() => setIsMenuOpen(false)}
-              className="p-2 text-gray-500 hover:bg-gray-100 rounded-lg"
+              aria-label="Close navigation menu"
+              className="p-2 text-gray-500 hover:bg-gray-100 rounded-lg shrink-0"
             >
               <X className="w-8 h-8" />
             </button>
@@ -292,7 +301,6 @@ const Header = () => {
       </div>
 
       <DemoClassModal isOpen={isModalOpen} onClose={() => setIsModalOpen(false)} />
-    </header>
     </>
   );
 };

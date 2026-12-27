@@ -130,7 +130,7 @@ export function ImageReveal({ children, className = "", delay = 0 }: ImageReveal
           observer.unobserve(el);
         }
       },
-      { threshold: 0.15 }
+      { threshold: 0.01, rootMargin: "0px" }
     );
 
     observer.observe(el);

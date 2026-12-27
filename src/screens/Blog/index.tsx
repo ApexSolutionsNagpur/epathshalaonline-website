@@ -10,6 +10,7 @@ import {
   Calendar,
   Sparkles,
   CheckCircle2,
+  ChevronDown,
   X,
 } from "lucide-react";
 import SectionContainer from "@/components/SectionContainer";
@@ -22,6 +23,7 @@ const LOAD_STEP = 3;
 
 export default function BlogScreen() {
   const [selectedCategory, setSelectedCategory] = useState<string>("All Articles");
+  const [isCategoryMenuOpen, setIsCategoryMenuOpen] = useState<boolean>(false);
   const [searchQuery, setSearchQuery] = useState<string>("");
   const [sortOrder, setSortOrder] = useState<"latest" | "oldest">("latest");
   const [visibleCount, setVisibleCount] = useState<number>(INITIAL_COUNT);
@@ -454,9 +456,53 @@ export default function BlogScreen() {
             </div>
           </div>
 
-          {/* Category Pills (Horizontally scrollable on mobile) */}
+          {/* Mobile & Small Tablet Category Toggle Menu */}
+          <div className="lg:hidden mb-6 relative">
+            <button
+              type="button"
+              onClick={() => setIsCategoryMenuOpen((prev) => !prev)}
+              aria-expanded={isCategoryMenuOpen}
+              className="w-full flex items-center justify-between gap-3 rounded-2xl border border-gray-300 bg-[#F8FAFC] px-4 py-3 text-xs font-bold text-[#0B3C5D] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1E5AA8]"
+            >
+              <span>
+                Category: <span className="text-[#1E5AA8]">{selectedCategory}</span>
+              </span>
+              <ChevronDown
+                className={`w-4 h-4 text-[#0B3C5D] transition-transform duration-200 ${
+                  isCategoryMenuOpen ? "rotate-180" : ""
+                }`}
+                aria-hidden="true"
+              />
+            </button>
+            {isCategoryMenuOpen && (
+              <div className="mt-2 rounded-2xl border border-gray-200 bg-white shadow-lg p-2 grid grid-cols-1 sm:grid-cols-2 gap-1.5">
+                {BLOG_CATEGORIES.map((cat) => {
+                  const active = selectedCategory === cat;
+                  return (
+                    <button
+                      key={cat}
+                      type="button"
+                      onClick={() => {
+                        handleCategoryChange(cat);
+                        setIsCategoryMenuOpen(false);
+                      }}
+                      className={`w-full text-left px-3.5 py-2.5 rounded-xl text-xs font-bold transition-colors ${
+                        active
+                          ? "bg-[#0B3C5D] text-white"
+                          : "text-[#475569] hover:bg-[#F8FAFC] hover:text-[#0B3C5D]"
+                      }`}
+                    >
+                      {cat}
+                    </button>
+                  );
+                })}
+              </div>
+            )}
+          </div>
+
+          {/* Desktop Category Pills */}
           <div
-            className="flex flex-nowrap overflow-x-auto pb-2 sm:flex-wrap sm:overflow-visible sm:pb-0 gap-2 mb-6"
+            className="hidden lg:flex flex-wrap gap-2 mb-6"
             role="tablist"
             aria-label="Blog categories"
           >

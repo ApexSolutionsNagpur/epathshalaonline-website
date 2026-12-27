@@ -632,12 +632,12 @@ export default function ContactScreen() {
             </h2>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-8 px-1 sm:px-0">
             {DEPARTMENTS.map((dept, idx) => (
               <div
                 key={dept.name}
                 style={{ transitionDelay: deptVisible ? `${idx * 90}ms` : "0ms" }}
-                className={`group flex flex-col items-start transition-all duration-500 ease-out motion-reduce:transition-none motion-reduce:opacity-100 ${
+                className={`group flex flex-col items-start py-4 pb-6 border-b border-gray-100 last:border-b-0 last:pb-0 sm:py-0 sm:pb-0 sm:border-b-0 transition-all duration-500 ease-out motion-reduce:transition-none motion-reduce:opacity-100 ${
                   deptVisible ? "translate-y-0 opacity-100" : "translate-y-5 opacity-0"
                 }`}
               >
