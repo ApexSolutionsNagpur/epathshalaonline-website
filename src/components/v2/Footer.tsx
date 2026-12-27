@@ -16,7 +16,7 @@ const Footer = () => {
   return (
     <footer id="footer" className={`${isSportsShala ? 'bg-[#062B5B]' : isAIRoboticsShala ? 'bg-[#072B61]' : isDanceShala ? 'bg-[#3B0A57]' : isArtShala ? 'bg-[#701a75]' : 'bg-[#0B3C5D]'} text-white pt-14 pb-8 px-6 md:px-14 transition-colors`}>
 
-      <div className="max-w-7xl mx-auto grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-10 md:gap-12 mb-12">
+      <div className="max-w-7xl mx-auto grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10 lg:gap-12 mb-12">
         {/* Brand & Tagline */}
         <div className="space-y-4">
           <Link href="/" className="flex items-center gap-2">
@@ -25,7 +25,7 @@ const Footer = () => {
               alt="ePathshala Logo"
               width={465}
               height={136}
-              className="h-12 md:h-20 w-auto"
+              className="h-14 md:h-16 lg:h-20 w-auto max-w-full object-contain"
               priority
             />
           </Link>

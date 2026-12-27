@@ -77,9 +77,9 @@ export default function WhyJoinSectionScreen() {
           </div>
         </MotionReveal>
 
-        {/* Responsive Comparison Table (Desktop & Tablet) */}
+        {/* Responsive Comparison Table (Desktop 1024px+) */}
         <MotionReveal direction="up" distance={18} delay={80}>
-          <div className="hidden md:block overflow-x-auto pb-2">
+          <div className="hidden lg:block overflow-x-auto pb-2">
             <div className="min-w-[720px] rounded-3xl border border-gray-200/80 bg-white shadow-sm overflow-hidden">
               {/* Table Header */}
               <div className="grid grid-cols-12 border-b border-gray-200/80 bg-[#F8FAFC]">
@@ -142,8 +142,8 @@ export default function WhyJoinSectionScreen() {
             </div>
           </div>
 
-          {/* Mobile Vertical Stacked Comparison Cards */}
-          <div className="md:hidden space-y-4">
+          {/* Mobile & Tablet Stacked Comparison Cards */}
+          <div className="lg:hidden grid grid-cols-1 md:grid-cols-2 gap-4">
             {COMPARISON_ROWS.map((row) => (
               <div
                 key={row.category}

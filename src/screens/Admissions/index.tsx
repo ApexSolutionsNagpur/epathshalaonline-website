@@ -441,7 +441,7 @@ export default function AdmissionsScreen() {
             </div>
             <div className="lg:col-span-6">
               <MotionReveal direction="up" distance={18} delay={120}>
-                <div className="relative">
+                <div className="relative mx-auto max-w-xl lg:max-w-none">
                   {/* Subtle Animated Glow Behind Image */}
                   <div
                     className="absolute -inset-3 rounded-[44px_20px_44px_20px] bg-gradient-to-tr from-[#1E5AA8]/15 via-[#00A8A8]/15 to-[#FFC107]/15 blur-xl pointer-events-none"

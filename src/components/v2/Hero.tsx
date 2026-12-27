@@ -43,7 +43,7 @@ const Hero = () => {
 
   return (
     <section className="relative bg-[#F5F7FA] overflow-hidden">
-      {/* Background Image for Desktop */}
+      {/* Background Image for Tablet & Desktop */}
       <div className="absolute inset-0 hidden md:block">
         <Image
           src="/images/herosection.webp"
@@ -51,8 +51,12 @@ const Hero = () => {
           fill
           priority
           quality={85}
-          className="object-cover object-center"
+          className="object-cover object-[75%_center] lg:object-center"
           sizes="100vw"
+        />
+        <div
+          className="absolute inset-0 bg-gradient-to-r from-[#F5F7FA]/90 via-[#F5F7FA]/65 to-transparent lg:hidden pointer-events-none"
+          aria-hidden="true"
         />
       </div>
 

@@ -86,8 +86,8 @@ const Testimonials = () => {
       <div className="max-w-7xl mx-auto">
         {/* Section Heading */}
         <MotionReveal direction="up" distance={16}>
-          <div className="text-center mb-12">
-            <h2 className="section-heading text-2xl sm:text-3xl md:text-4xl">
+          <div className="text-center mb-12 px-2">
+            <h2 className="section-heading text-2xl sm:text-3xl md:text-4xl break-words">
               <TextRevealWords text="VOICES OF OUR PROUD" delayStepMs={65} />{" "}
               <span className="text-[#1E5AA8]">
                 <TextRevealWords text="STUDENTS & PARENTS" delayStepMs={75} />
