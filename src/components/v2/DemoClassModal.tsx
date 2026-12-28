@@ -1,14 +1,33 @@
 import React, { useEffect, useState } from 'react';
 import Image from 'next/image';
-import { X, ChevronDown, ArrowRight, Loader2, CheckCircle, AlertCircle } from 'lucide-react';
+import {
+  X,
+  ChevronDown,
+  ArrowRight,
+  Loader2,
+  CheckCircle,
+  AlertCircle,
+  Compass,
+  GraduationCap,
+  Sparkles,
+  BookOpen,
+  Award,
+} from 'lucide-react';
 import { captureLead } from '@/services/leadService';
-import { trackEvent } from '@/lib/trackEvent';
 import { trackLead } from '@/lib/trackLead';
 
 interface DemoClassModalProps {
   isOpen: boolean;
   onClose: () => void;
 }
+
+const HEADLINE_WORDS = ['GIVE', 'YOUR', 'CHILD', 'A', 'FUTURE', 'WITHOUT', 'LIMITS.'];
+
+const EDITORIAL_HIGHLIGHTS = [
+  { icon: Compass, label: 'Learn Beyond Boundaries' },
+  { icon: GraduationCap, label: 'Expert Academic Guidance' },
+  { icon: Sparkles, label: 'Skills for Tomorrow' },
+];
 
 const DemoClassModal: React.FC<DemoClassModalProps> = ({ isOpen, onClose }) => {
   const [isMounted, setIsMounted] = useState(false);
@@ -23,7 +42,7 @@ const DemoClassModal: React.FC<DemoClassModalProps> = ({ isOpen, onClose }) => {
     email: '',
     phone: '',
     city: '',
-    authorize: true
+    authorize: true,
   });
 
   const [errors, setErrors] = useState<Record<string, string>>({});
@@ -41,12 +60,12 @@ const DemoClassModal: React.FC<DemoClassModalProps> = ({ isOpen, onClose }) => {
       if (typeof window !== 'undefined') {
         if (window.gtag) {
           window.gtag('event', 'form_view', {
-            form_name: 'demo_class_enrollment'
+            form_name: 'demo_class_enrollment',
           });
         }
         if (window.fbq) {
           window.fbq('track', 'ViewContent', {
-            content_name: 'demo_class_enrollment_form'
+            content_name: 'demo_class_enrollment_form',
           });
         }
       }
@@ -96,6 +115,7 @@ const DemoClassModal: React.FC<DemoClassModalProps> = ({ isOpen, onClose }) => {
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (isSubmitting) return;
     setSubmitStatus(null);
 
     if (!validate()) return;
@@ -111,7 +131,7 @@ const DemoClassModal: React.FC<DemoClassModalProps> = ({ isOpen, onClose }) => {
         email: formData.email.trim(),
         grade_level: formData.grade,
         city: formData.city.trim(),
-        source: typeof window !== 'undefined' ? window.location.href : ''
+        source: typeof window !== 'undefined' ? window.location.href : '',
       });
 
       // Fire conversion events to GA4, Meta Pixel, and Clarity
@@ -129,7 +149,7 @@ const DemoClassModal: React.FC<DemoClassModalProps> = ({ isOpen, onClose }) => {
 
       setSubmitStatus({
         type: 'success',
-        message: 'Your request has been submitted successfully!'
+        message: 'Your request has been submitted successfully!',
       });
 
       setFormData({
@@ -140,17 +160,16 @@ const DemoClassModal: React.FC<DemoClassModalProps> = ({ isOpen, onClose }) => {
         email: '',
         phone: '',
         city: '',
-        authorize: true
+        authorize: true,
       });
 
       setTimeout(() => {
         if (isOpen) onClose();
       }, 3000);
-
     } catch (error: unknown) {
       setSubmitStatus({
         type: 'error',
-        message: error instanceof Error ? error.message : 'Something went wrong. Please try again.'
+        message: error instanceof Error ? error.message : 'Something went wrong. Please try again.',
       });
     } finally {
       setIsSubmitting(false);
@@ -161,9 +180,9 @@ const DemoClassModal: React.FC<DemoClassModalProps> = ({ isOpen, onClose }) => {
     const { name, value, type } = e.target;
     const val = type === 'checkbox' ? (e.target as HTMLInputElement).checked : value;
 
-    setFormData(prev => ({ ...prev, [name]: val }));
+    setFormData((prev) => ({ ...prev, [name]: val }));
     if (errors[name]) {
-      setErrors(prev => {
+      setErrors((prev) => {
         const newErrs = { ...prev };
         delete newErrs[name];
         return newErrs;
@@ -173,226 +192,383 @@ const DemoClassModal: React.FC<DemoClassModalProps> = ({ isOpen, onClose }) => {
 
   if (!isMounted || !isOpen) return null;
 
+  const underlineInputClass = (hasError: boolean) =>
+    `w-full h-10 md:h-9 px-1 bg-transparent border-b-2 ${
+      hasError
+        ? 'border-red-400 focus:border-red-500'
+        : 'border-slate-200 hover:border-slate-300 focus:border-[#1E5AA8]'
+    } text-[#0B3C5D] text-sm font-medium placeholder:text-slate-400 focus:outline-none transition-colors duration-200`;
+
+  const selectCardClass = (hasError: boolean) =>
+    `w-full h-11 md:h-10 pl-9 pr-8 rounded-xl bg-[#F4F8FB] hover:bg-[#EDF4F9] border ${
+      hasError
+        ? 'border-red-400 focus:border-red-500 focus:ring-red-500/15'
+        : 'border-[#D9E6F2] focus:border-[#1E5AA8] focus:ring-[#1E5AA8]/15'
+    } text-[#0B3C5D] text-sm font-semibold appearance-none focus:bg-white focus:outline-none focus:ring-2 transition-all duration-200 cursor-pointer`;
+
   return (
-    <div className="fixed inset-0 z-[100] flex items-end md:items-center justify-center p-0 md:p-4">
-      {/* Overlay */}
+    <div
+      className="fixed inset-0 z-[250] flex items-end md:items-center justify-center p-0 md:p-5 lg:p-6"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="enrollment-modal-title"
+    >
+      {/* Backdrop */}
       <div
-        className="absolute inset-0 bg-[#0B3C5D]/60 backdrop-blur-sm transition-opacity duration-300"
+        className="absolute inset-0 bg-[#0B3C5D]/70 backdrop-blur-sm animate-in fade-in duration-200 motion-reduce:animate-none"
         onClick={onClose}
       />
 
       {/* Modal Container */}
-      <div className="relative w-full max-w-5xl bg-white rounded-t-[2.5rem] md:rounded-[2rem] overflow-hidden shadow-2xl flex flex-col md:flex-row transform transition-all duration-500 ease-out animate-in slide-in-from-bottom md:slide-in-from-none md:zoom-in-95 md:fade-in">
-
+      <div className="relative w-full max-w-[1060px] h-[100dvh] sm:h-auto sm:max-h-[94dvh] bg-white sm:rounded-t-[1.75rem] md:rounded-[2rem] overflow-hidden shadow-[0_28px_70px_-14px_rgba(11,60,93,0.48)] flex flex-col md:flex-row animate-in fade-in zoom-in-95 slide-in-from-bottom-4 md:slide-in-from-bottom-2 duration-300 ease-out motion-reduce:animate-none">
         {/* Close Button */}
         <button
+          type="button"
           onClick={onClose}
-          className="absolute top-4 right-6 md:right-4 z-10 p-2 rounded-full bg-gray-100 text-gray-500 hover:bg-gray-200 hover:text-gray-700 transition-colors"
+          aria-label="Close enrollment form"
+          className="absolute top-3.5 right-3.5 md:top-5 md:right-5 z-30 w-9 h-9 rounded-full bg-white/95 md:bg-slate-100/90 text-[#0B3C5D] hover:bg-[#0B3C5D] hover:text-white shadow-sm border border-slate-200/70 flex items-center justify-center transition-all duration-200 hover:rotate-90 focus:outline-none focus:ring-2 focus:ring-[#1E5AA8] cursor-pointer"
         >
-          <X size={24} />
+          <X size={18} strokeWidth={2.2} />
         </button>
 
-        {/* Left Side: Promotional Image */}
-        <div className="hidden md:block md:w-[45%] relative min-h-[600px]">
-          <Image
-            src="/images/modelimage.webp"
-            alt="Demo Class Promotion"
-            width={1448}
-            height={1086}
-            className='object-cover h-full w-full'
-            sizes="45vw"
+        {/* LEFT – Immersive School Experience */}
+        <div className="relative w-full h-44 sm:h-52 md:h-auto md:w-[44%] lg:w-[45%] shrink-0 overflow-hidden bg-[#0B3C5D]">
+          <div className="absolute inset-0 animate-in fade-in zoom-in-105 duration-700 ease-out motion-reduce:animate-none">
+            <Image
+              src="/images/modelimage.webp"
+              alt="ePathshala student and teacher learning together"
+              fill
+              priority
+              className="object-cover object-[center_20%]"
+              sizes="(max-width: 768px) 100vw, 45vw"
+            />
+          </div>
+
+          {/* Deep Navy Gradient Overlay */}
+          <div className="absolute inset-0 bg-gradient-to-t from-[#0B3C5D]/95 via-[#0B3C5D]/40 to-[#0B3C5D]/15" />
+
+          {/* Subtle Decorative Concentric Rings */}
+          <div
+            aria-hidden="true"
+            className="hidden md:block absolute -top-16 -left-16 w-48 h-48 rounded-full border border-white/15 pointer-events-none"
           />
-          <div className="absolute inset-0 bg-gradient-to-t from-[#0B3C5D]/80 to-transparent flex flex-col justify-end p-8 text-white">
-            <h3 className="text-3xl font-extrabold mb-2 font-heading uppercase">{"Shape Your Child's Future"}</h3>
-            <p className="text-white/80 font-body">{"Experience India's most recognized online school first-hand."}</p>
+          <div
+            aria-hidden="true"
+            className="hidden md:block absolute -top-10 -left-10 w-36 h-36 rounded-full border border-[#FFC107]/25 pointer-events-none"
+          />
+
+          {/* Organic Curved Mask Transition on Desktop */}
+          <svg
+            aria-hidden="true"
+            viewBox="0 0 48 400"
+            preserveAspectRatio="none"
+            className="hidden md:block absolute top-0 right-0 h-full w-9 text-white pointer-events-none drop-shadow-[-6px_0_12px_rgba(11,60,93,0.14)]"
+          >
+            <path d="M48,0 L48,400 L0,400 C34,290 10,120 22,0 Z" fill="currentColor" />
+          </svg>
+
+          {/* Storytelling Content */}
+          <div className="relative z-10 h-full flex flex-col justify-end p-5 sm:p-6 md:p-8 lg:p-9 text-white">
+            <div className="inline-flex items-center gap-2 self-start px-3 py-1 rounded-full bg-white/15 backdrop-blur-md border border-white/25 mb-2.5 md:mb-3.5">
+              <span className="w-1.5 h-1.5 rounded-full bg-[#FFC107]" />
+              <span className="text-[10px] font-bold uppercase tracking-[0.18em] text-white">
+                Admissions Open
+              </span>
+            </div>
+
+            <h3 className="font-heading text-lg sm:text-xl md:text-2xl lg:text-[26px] font-extrabold uppercase leading-[1.12] tracking-tight mb-2 md:mb-3">
+              {HEADLINE_WORDS.map((word, idx) => (
+                <span
+                  key={word + idx}
+                  style={{ animationDelay: `${80 + idx * 40}ms`, animationFillMode: 'both' }}
+                  className={`inline-block mr-1.5 animate-in fade-in slide-in-from-bottom-2 duration-300 motion-reduce:animate-none ${
+                    word === 'WITHOUT' || word === 'LIMITS.' ? 'text-[#FFC107]' : 'text-white'
+                  }`}
+                >
+                  {word}
+                </span>
+              ))}
+            </h3>
+
+            <p className="hidden sm:block text-white/85 text-xs md:text-sm leading-relaxed max-w-sm mb-3 md:mb-5">
+              Discover a learning experience designed to inspire curiosity, build confidence, and prepare students for tomorrow.
+            </p>
+
+            <div className="hidden md:flex flex-col gap-2.5 pt-3.5 border-t border-white/15">
+              {EDITORIAL_HIGHLIGHTS.map(({ icon: Icon, label }) => (
+                <div key={label} className="flex items-center gap-3 text-xs font-medium text-white/95">
+                  <span className="w-6 h-6 rounded-lg bg-[#10A9A5]/25 border border-[#10A9A5]/45 flex items-center justify-center text-[#5EEAD4] shrink-0">
+                    <Icon size={13} />
+                  </span>
+                  <span>{label}</span>
+                </div>
+              ))}
+            </div>
           </div>
         </div>
 
-        {/* Right Side: Form */}
-        <div className="w-full md:w-[55%] p-4 md:p-6 overflow-y-auto max-h-[90vh]">
-          <div className="text-center mb-6 pt-4 md:pt-0">
-            <div className="w-12 h-1.5 bg-gray-200 rounded-full mx-auto mb-4 md:hidden"></div>
-            <h2 className="text-[#0B3C5D] font-heading text-2xl md:text-3xl font-extrabold uppercase tracking-tight">
-              Student Enrollment Form
+        {/* RIGHT – Creative Admission Journey */}
+        <div className="w-full md:w-[56%] lg:w-[55%] flex-1 overflow-y-auto px-5 py-4 sm:px-7 sm:py-5 md:px-7 md:py-5 lg:px-9 lg:py-6 pb-[max(1.25rem,env(safe-area-inset-bottom))]">
+          {/* Top Area */}
+          <div className="mb-3.5 pr-8">
+            <span className="inline-block text-[10px] font-extrabold uppercase tracking-[0.2em] text-[#10A9A5] mb-1">
+              ePathshala Online School
+            </span>
+            <h2
+              id="enrollment-modal-title"
+              className="text-[#0B3C5D] font-heading text-xl sm:text-2xl md:text-[26px] font-extrabold tracking-tight leading-tight"
+            >
+              {"Your Child's Journey Starts Here"}
             </h2>
+            <p className="text-slate-500 text-xs mt-0.5">
+              Complete your details to begin a personalized admission consultation.
+            </p>
           </div>
 
           {submitStatus && (
-            <div className={`mb-6 p-4 rounded-2xl flex items-start gap-3 animate-in fade-in slide-in-from-top-2 ${submitStatus.type === 'success' ? 'bg-green-50 text-green-700 border border-green-100' : 'bg-red-50 text-red-700 border border-red-100'
-              }`}>
-              {submitStatus.type === 'success' ? <CheckCircle className="w-5 h-5 shrink-0" /> : <AlertCircle className="w-5 h-5 shrink-0" />}
-              <p className="text-sm font-medium">{submitStatus.message}</p>
+            <div
+              className={`mb-3.5 p-3 rounded-xl flex items-start gap-2.5 ${
+                submitStatus.type === 'success'
+                  ? 'bg-emerald-50 text-emerald-800 border border-emerald-200'
+                  : 'bg-red-50 text-red-700 border border-red-200'
+              }`}
+            >
+              {submitStatus.type === 'success' ? (
+                <CheckCircle className="w-4 h-4 shrink-0 mt-0.5 text-emerald-600" />
+              ) : (
+                <AlertCircle className="w-4 h-4 shrink-0 mt-0.5 text-red-500" />
+              )}
+              <p className="text-xs font-medium">{submitStatus.message}</p>
             </div>
           )}
 
-          <form className="space-y-4" onSubmit={handleSubmit}>
-
-            <div className='flex gap-2 w-full'>
-              {/* Programme */}
-              <div className="space-y-1.5 w-full">
-                <label className="text-[10px] font-bold text-gray-400 uppercase tracking-widest ml-1">Programme*</label>
-                <div className="relative group">
-                  <select
-                    name="programme"
-                    value={formData.programme}
-                    onChange={handleChange}
-                    className={`w-full h-12 px-5 rounded-2xl bg-[#F8F9FA] border ${errors.programme ? 'border-red-300' : 'border-gray-100'} text-[#1F2937] font-medium appearance-none focus:outline-none focus:ring-2 focus:ring-[#1E5AA8]/20 transition-all`}
-                  >
-                    <option value="">Select Programme</option>
-                    <option value="cbse">CBSE Academic</option>
-                    <option value="jee">JEE & NEET Foundation</option>
-                    <option value="stem">STEM & Coding</option>
-                  </select>
-                  <ChevronDown className="absolute right-5 top-1/2 -translate-y-1/2 text-gray-400 group-focus-within:text-[#1E5AA8]" size={18} />
-                </div>
-                {errors.programme && <p className="text-[10px] text-red-500 ml-1">{errors.programme}</p>}
-              </div>
-
-              {/* Grade */}
-              <div className="space-y-1.5  w-full">
-                <label className="text-[10px] font-bold text-gray-400 uppercase tracking-widest ml-1">Grade*</label>
-                <div className="relative group">
-                  <select
-                    name="grade"
-                    value={formData.grade}
-                    onChange={handleChange}
-                    className={`w-full h-12 px-5 rounded-2xl bg-[#F8F9FA] border ${errors.grade ? 'border-red-300' : 'border-gray-100'} text-[#1F2937] font-medium appearance-none focus:outline-none focus:ring-2 focus:ring-[#1E5AA8]/20 transition-all`}
-                  >
-                    <option value="">Select Grade</option>
-                    <option value="1">Grade 1</option>
-                    <option value="2">Grade 2</option>
-                    <option value="3">Grade 3</option>
-                    <option value="4">Grade 4</option>
-                    <option value="5">Grade 5</option>
-                    <option value="6">Grade 6</option>
-                    <option value="7">Grade 7</option>
-                    <option value="8">Grade 8</option>
-                  </select>
-                  <ChevronDown className="absolute right-5 top-1/2 -translate-y-1/2 text-gray-400 group-focus-within:text-[#1E5AA8]" size={18} />
-                </div>
-                {errors.grade && <p className="text-[10px] text-red-500 ml-1">{errors.grade}</p>}
-              </div>
-            </div>
-
-            {/* Student Name */}
-            <div className="space-y-1.5">
-              <label className="text-[10px] font-bold text-gray-400 uppercase tracking-widest ml-1">Student Name*</label>
-              <input
-                type="text"
-                name="studentName"
-                value={formData.studentName}
-                onChange={handleChange}
-                placeholder="Student's Full Name"
-                className={`w-full h-12 px-5 rounded-2xl bg-[#F8F9FA] border ${errors.studentName ? 'border-red-300' : 'border-gray-100'} text-[#1F2937] font-medium placeholder:text-gray-300 focus:outline-none focus:ring-2 focus:ring-[#1E5AA8]/20 transition-all`}
+          <form onSubmit={handleSubmit} noValidate className="relative">
+            {/* Distinctive Visual Detail: Curved/Vertical Admission Journey Path */}
+            <div className="relative md:pl-6 space-y-4">
+              <div
+                aria-hidden="true"
+                className="hidden md:block absolute left-[7px] top-3 bottom-14 w-px bg-gradient-to-b from-[#10A9A5] via-[#1E5AA8]/40 to-[#FFC107]"
               />
-              {errors.studentName && <p className="text-[10px] text-red-500 ml-1">{errors.studentName}</p>}
-            </div>
 
-            {/* Parent Name */}
-            <div className="space-y-1.5">
-              <label className="text-[10px] font-bold text-gray-400 uppercase tracking-widest ml-1">Parent Name*</label>
-              <input
-                type="text"
-                name="parentName"
-                value={formData.parentName}
-                onChange={handleChange}
-                placeholder="Parent's Full Name"
-                className={`w-full h-12 px-5 rounded-2xl bg-[#F8F9FA] border ${errors.parentName ? 'border-red-300' : 'border-gray-100'} text-[#1F2937] font-medium placeholder:text-gray-300 focus:outline-none focus:ring-2 focus:ring-[#1E5AA8]/20 transition-all`}
-              />
-              {errors.parentName && <p className="text-[10px] text-red-500 ml-1">{errors.parentName}</p>}
-            </div>
-
-            <div className='flex gap-2 w-full'>
-              {/* Email Address */}
-              <div className="space-y-1.5 w-full">
-                <label className="text-[10px] font-bold text-gray-400 uppercase tracking-widest ml-1">Email Address*</label>
-                <input
-                  type="email"
-                  name="email"
-                  value={formData.email}
-                  onChange={handleChange}
-                  placeholder="Email Address"
-                  className={`w-full h-12 px-5 rounded-2xl bg-[#F8F9FA] border ${errors.email ? 'border-red-300' : 'border-gray-100'} text-[#1F2937] font-medium placeholder:text-gray-300 focus:outline-none focus:ring-2 focus:ring-[#1E5AA8]/20 transition-all`}
+              {/* Milestone 1: Academic Selection */}
+              <div className="relative">
+                <span
+                  aria-hidden="true"
+                  className="hidden md:block absolute -left-[22px] top-3 w-2.5 h-2.5 rounded-full bg-[#10A9A5] ring-4 ring-[#10A9A5]/15"
                 />
-                {errors.email && <p className="text-[10px] text-red-500 ml-1">{errors.email}</p>}
-              </div>
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 w-full">
+                  <div className="space-y-1">
+                    <label htmlFor="enroll-programme" className="block text-[11px] font-bold text-[#0B3C5D]">
+                      Programme <span className="text-red-500">*</span>
+                    </label>
+                    <div className="relative">
+                      <BookOpen
+                        size={15}
+                        className="absolute left-3 top-1/2 -translate-y-1/2 text-[#10A9A5] pointer-events-none"
+                      />
+                      <select
+                        id="enroll-programme"
+                        name="programme"
+                        value={formData.programme}
+                        onChange={handleChange}
+                        className={selectCardClass(!!errors.programme)}
+                      >
+                        <option value="">Select Programme</option>
+                        <option value="cbse">CBSE Academic</option>
+                        <option value="jee">JEE & NEET Foundation</option>
+                        <option value="stem">STEM & Coding</option>
+                      </select>
+                      <ChevronDown
+                        className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none"
+                        size={16}
+                      />
+                    </div>
+                    {errors.programme && <p className="text-[11px] text-red-500 font-medium">{errors.programme}</p>}
+                  </div>
 
-              {/* City */}
-              <div className="space-y-1.5 w-full">
-                <label className="text-[10px] font-bold text-gray-400 uppercase tracking-widest ml-1">City*</label>
-                <input
-                  type="text"
-                  name="city"
-                  value={formData.city}
-                  onChange={handleChange}
-                  placeholder="City"
-                  className={`w-full h-12 px-5 rounded-2xl bg-[#F8F9FA] border ${errors.city ? 'border-red-300' : 'border-gray-100'} text-[#1F2937] font-medium placeholder:text-gray-300 focus:outline-none focus:ring-2 focus:ring-[#1E5AA8]/20 transition-all`}
-                />
-                {errors.city && <p className="text-[10px] text-red-500 ml-1">{errors.city}</p>}
-              </div>
-            </div>
-
-            {/* Phone Number */}
-            <div className="flex gap-3">
-              <div className="w-[80px] space-y-1.5">
-                <label className="text-[10px] font-bold text-gray-400 uppercase tracking-widest ml-1">Code</label>
-                <div className="h-12 flex items-center justify-center rounded-2xl bg-[#F8F9FA] border border-gray-100 text-[#1F2937] font-bold">
-                  +91
+                  <div className="space-y-1">
+                    <label htmlFor="enroll-grade" className="block text-[11px] font-bold text-[#0B3C5D]">
+                      Grade <span className="text-red-500">*</span>
+                    </label>
+                    <div className="relative">
+                      <Award
+                        size={15}
+                        className="absolute left-3 top-1/2 -translate-y-1/2 text-[#1E5AA8] pointer-events-none"
+                      />
+                      <select
+                        id="enroll-grade"
+                        name="grade"
+                        value={formData.grade}
+                        onChange={handleChange}
+                        className={selectCardClass(!!errors.grade)}
+                      >
+                        <option value="">Select Grade</option>
+                        <option value="1">Grade 1</option>
+                        <option value="2">Grade 2</option>
+                        <option value="3">Grade 3</option>
+                        <option value="4">Grade 4</option>
+                        <option value="5">Grade 5</option>
+                        <option value="6">Grade 6</option>
+                        <option value="7">Grade 7</option>
+                        <option value="8">Grade 8</option>
+                      </select>
+                      <ChevronDown
+                        className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none"
+                        size={16}
+                      />
+                    </div>
+                    {errors.grade && <p className="text-[11px] text-red-500 font-medium">{errors.grade}</p>}
+                  </div>
                 </div>
               </div>
-              <div className="flex-1 space-y-1.5">
-                <label className="text-[10px] font-bold text-gray-400 uppercase tracking-widest ml-1">Phone Number*</label>
-                <input
-                  type="tel"
-                  name="phone"
-                  value={formData.phone}
-                  onChange={handleChange}
-                  placeholder="Phone Number"
-                  maxLength={10}
-                  className={`w-full h-12 px-5 rounded-2xl bg-[#F8F9FA] border ${errors.phone ? 'border-red-300' : 'border-gray-100'} text-[#1F2937] font-medium placeholder:text-gray-300 focus:outline-none focus:ring-2 focus:ring-[#1E5AA8]/20 transition-all`}
+
+              {/* Milestone 2: Student & Parent Details */}
+              <div className="relative">
+                <span
+                  aria-hidden="true"
+                  className="hidden md:block absolute -left-[22px] top-3 w-2.5 h-2.5 rounded-full bg-[#1E5AA8] ring-4 ring-[#1E5AA8]/15"
                 />
-                {errors.phone && <p className="text-[10px] text-red-500 ml-1">{errors.phone}</p>}
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5 w-full">
+                  <div className="space-y-0.5">
+                    <label htmlFor="enroll-studentName" className="block text-[11px] font-semibold text-slate-500">
+                      Student Name <span className="text-red-500">*</span>
+                    </label>
+                    <input
+                      id="enroll-studentName"
+                      type="text"
+                      name="studentName"
+                      value={formData.studentName}
+                      onChange={handleChange}
+                      placeholder="Student's Full Name"
+                      className={underlineInputClass(!!errors.studentName)}
+                    />
+                    {errors.studentName && <p className="text-[11px] text-red-500 font-medium">{errors.studentName}</p>}
+                  </div>
+
+                  <div className="space-y-0.5">
+                    <label htmlFor="enroll-parentName" className="block text-[11px] font-semibold text-slate-500">
+                      Parent Name <span className="text-red-500">*</span>
+                    </label>
+                    <input
+                      id="enroll-parentName"
+                      type="text"
+                      name="parentName"
+                      value={formData.parentName}
+                      onChange={handleChange}
+                      placeholder="Parent's Full Name"
+                      className={underlineInputClass(!!errors.parentName)}
+                    />
+                    {errors.parentName && <p className="text-[11px] text-red-500 font-medium">{errors.parentName}</p>}
+                  </div>
+                </div>
               </div>
-            </div>
 
-            {/* Authorization */}
-            <div className="flex items-center gap-3 py-2">
-              <input
-                type="checkbox"
-                id="auth"
-                name="authorize"
-                checked={formData.authorize}
-                onChange={handleChange}
-                className="mt-1 w-5 h-5 rounded-md border-gray-300 text-[#1E5AA8] focus:ring-[#1E5AA8]/20"
-              />
-              <label htmlFor="auth" className="text-xs text-gray-500 leading-normal">
-                I authorize ePathshala to contact me. This overrides DND.
-              </label>
-            </div>
+              {/* Milestone 3: Contact Information */}
+              <div className="relative space-y-3">
+                <span
+                  aria-hidden="true"
+                  className="hidden md:block absolute -left-[22px] top-3 w-2.5 h-2.5 rounded-full bg-[#FFC107] ring-4 ring-[#FFC107]/20"
+                />
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5 w-full">
+                  <div className="space-y-0.5">
+                    <label htmlFor="enroll-email" className="block text-[11px] font-semibold text-slate-500">
+                      Email Address <span className="text-red-500">*</span>
+                    </label>
+                    <input
+                      id="enroll-email"
+                      type="email"
+                      name="email"
+                      value={formData.email}
+                      onChange={handleChange}
+                      placeholder="parent@example.com"
+                      className={underlineInputClass(!!errors.email)}
+                    />
+                    {errors.email && <p className="text-[11px] text-red-500 font-medium">{errors.email}</p>}
+                  </div>
 
-            {/* Submit Button */}
-            <button
-              type="submit"
-              disabled={isSubmitting}
-              className={`w-full ${isSubmitting ? 'bg-gray-400 cursor-not-allowed' : 'bg-[#FFC107] hover:bg-[#E0A800]'} text-[#1F2937] font-extrabold py-5 rounded-2xl shadow-lg transform ${!isSubmitting && 'hover:scale-[1.02]'} transition-all flex items-center justify-center gap-3 group mt-4 uppercase`}
-            >
-              {isSubmitting ? (
-                <>
-                  <Loader2 className="animate-spin" size={20} />
-                  SUBMITTING...
-                </>
-              ) : (
-                <>
-                  SUBMIT REQUEST <ArrowRight className="group-hover:translate-x-1 transition-transform" size={20} />
-                </>
-              )}
-            </button>
+                  <div className="space-y-0.5">
+                    <label htmlFor="enroll-city" className="block text-[11px] font-semibold text-slate-500">
+                      City <span className="text-red-500">*</span>
+                    </label>
+                    <input
+                      id="enroll-city"
+                      type="text"
+                      name="city"
+                      value={formData.city}
+                      onChange={handleChange}
+                      placeholder="Your City"
+                      className={underlineInputClass(!!errors.city)}
+                    />
+                    {errors.city && <p className="text-[11px] text-red-500 font-medium">{errors.city}</p>}
+                  </div>
+                </div>
 
-            {/* Privacy Policy */}
-            <div className="text-center mt-6">
-              <button className="text-[10px] font-bold text-gray-400 uppercase tracking-[2px] hover:text-[#1E5AA8] transition-colors">
-                PRIVACY POLICY
-              </button>
+                {/* Country Code + Phone Number */}
+                <div className="flex gap-3 w-full items-end">
+                  <div className="w-[68px] shrink-0 space-y-0.5">
+                    <span className="block text-[11px] font-semibold text-slate-500">Code</span>
+                    <div className="h-10 md:h-9 flex items-center justify-center border-b-2 border-slate-200 text-[#0B3C5D] text-sm font-bold">
+                      +91
+                    </div>
+                  </div>
+                  <div className="flex-1 space-y-0.5">
+                    <label htmlFor="enroll-phone" className="block text-[11px] font-semibold text-slate-500">
+                      Phone Number <span className="text-red-500">*</span>
+                    </label>
+                    <input
+                      id="enroll-phone"
+                      type="tel"
+                      name="phone"
+                      value={formData.phone}
+                      onChange={handleChange}
+                      placeholder="10-digit mobile number"
+                      maxLength={10}
+                      className={underlineInputClass(!!errors.phone)}
+                    />
+                    {errors.phone && <p className="text-[11px] text-red-500 font-medium">{errors.phone}</p>}
+                  </div>
+                </div>
+              </div>
+
+              {/* Consent */}
+              <div className="flex items-start gap-2.5 pt-1">
+                <input
+                  type="checkbox"
+                  id="auth"
+                  name="authorize"
+                  checked={formData.authorize}
+                  onChange={handleChange}
+                  className="mt-0.5 w-4 h-4 rounded-md border-slate-300 accent-[#1E5AA8] text-[#1E5AA8] focus:ring-2 focus:ring-[#1E5AA8]/30 focus:ring-offset-1 cursor-pointer shrink-0"
+                />
+                <label htmlFor="auth" className="text-[11px] text-slate-600 leading-snug cursor-pointer select-none">
+                  I authorize ePathshala to contact me. This overrides DND.
+                </label>
+              </div>
+
+              {/* Submit CTA */}
+              <div className="pt-1">
+                <button
+                  type="submit"
+                  disabled={isSubmitting}
+                  className={`w-full h-11 md:h-[44px] rounded-xl font-extrabold text-xs sm:text-sm uppercase tracking-wider shadow-[0_12px_28px_-6px_rgba(255,193,7,0.6)] transition-all duration-200 flex items-center justify-center gap-2.5 group focus:outline-none focus:ring-2 focus:ring-[#0B3C5D] focus:ring-offset-2 ${
+                    isSubmitting
+                      ? 'bg-slate-300 text-slate-600 cursor-not-allowed shadow-none'
+                      : 'bg-[#FFC107] hover:bg-[#FFB300] hover:shadow-[0_16px_32px_-6px_rgba(255,193,7,0.7)] text-[#0B3C5D] hover:-translate-y-0.5 active:translate-y-0 cursor-pointer'
+                  }`}
+                >
+                  {isSubmitting ? (
+                    <>
+                      <Loader2 className="animate-spin" size={18} />
+                      <span>Submitting Request...</span>
+                    </>
+                  ) : (
+                    <>
+                      <span>SUBMIT REQUEST</span>
+                      <ArrowRight className="group-hover:translate-x-1 transition-transform duration-200" size={18} />
+                    </>
+                  )}
+                </button>
+              </div>
             </div>
           </form>
         </div>
